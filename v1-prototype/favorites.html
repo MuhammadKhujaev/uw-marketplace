@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites | UW Marketplace</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">UW Marketplace</a>
+
+            <form id="site-search-form" class="header-search" action="index.html" method="get" role="search">
+                <label for="site-search" class="visually-hidden">Search listings</label>
+                <input type="search" id="site-search" name="q" placeholder="Search listings" autocomplete="off">
+                <button type="submit" class="header-search-button">Search</button>
+            </form>
+
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Browse</a></li>
+                    <li><a href="favorites.html" aria-current="page">Favorites</a></li>
+                    <li><a href="my-listings.html">My Listings</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="signup.html">Sign up</a></li>
+                    <li><a href="create-listing.html" class="nav-sell">Sell an item</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <div class="page-header">
+            <div>
+                <h1 id="favorites-heading" tabindex="-1">Favorites</h1>
+                <p id="favorites-count" class="page-subtitle" aria-live="polite">Loading favorites…</p>
+            </div>
+        </div>
+
+        <div id="favorites-grid" class="product-grid"></div>
+
+        <section id="favorites-empty" class="empty-state" hidden>
+            <h2>No favorites yet</h2>
+            <p>Tap the heart on any listing to save it here.</p>
+            <a href="index.html" class="btn">Browse listings</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>UW Marketplace is a student-built prototype. It is not affiliated with or endorsed by the University of Wisconsin–Madison.</p>
+            <p>Sample listings are fictional. Accounts, favorites, and listings are stored only in this browser.</p>
+        </div>
+    </footer>
+
+    <script src="js/catalog.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/listing-store.js" defer></script>
+    <script src="js/favorites-store.js" defer></script>
+    <script src="js/listing-ui.js" defer></script>
+    <script src="js/favorites.js" defer></script>
+</body>
+</html>

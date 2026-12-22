@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Details | UW Marketplace</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">UW Marketplace</a>
+
+            <form id="site-search-form" class="header-search" action="index.html" method="get" role="search">
+                <label for="site-search" class="visually-hidden">Search listings</label>
+                <input type="search" id="site-search" name="q" placeholder="Search listings" autocomplete="off">
+                <button type="submit" class="header-search-button">Search</button>
+            </form>
+
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Browse</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="my-listings.html">My Listings</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="signup.html">Sign up</a></li>
+                    <li><a href="create-listing.html" class="nav-sell">Sell an item</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <a href="index.html" class="back-link">&larr; Back to listings</a>
+
+        <section id="details-error" class="empty-state" hidden>
+            <h1>Listing not found</h1>
+            <p>This listing may have been removed, or the link may be incorrect.</p>
+            <a href="index.html" class="btn btn-secondary">Browse listings</a>
+        </section>
+
+        <article id="listing-detail" class="listing-detail" hidden>
+            <div id="detail-image" class="detail-media"></div>
+
+            <div class="detail-information">
+                <p class="detail-category"><a id="detail-category" href="index.html"></a></p>
+                <h1 id="detail-title"></h1>
+                <p id="detail-price" class="detail-price"></p>
+                <p id="detail-sample-note" class="detail-sample-note" hidden>Fictional sample listing</p>
+
+                <dl class="detail-properties">
+                    <div>
+                        <dt>Condition</dt>
+                        <dd id="detail-condition"></dd>
+                    </div>
+                    <div>
+                        <dt>Pickup area</dt>
+                        <dd id="detail-pickup"></dd>
+                    </div>
+                    <div id="detail-landmark-row" hidden>
+                        <dt>Pickup landmark</dt>
+                        <dd id="detail-landmark"></dd>
+                    </div>
+                    <div id="detail-course-row" hidden>
+                        <dt>Course</dt>
+                        <dd id="detail-course"></dd>
+                    </div>
+                    <div id="detail-posted-row" hidden>
+                        <dt>Posted</dt>
+                        <dd id="detail-posted"></dd>
+                    </div>
+                    <div>
+                        <dt>Seller</dt>
+                        <dd id="detail-seller"></dd>
+                    </div>
+                </dl>
+
+                <div class="detail-actions">
+                    <button type="button" id="favorite-button" class="btn btn-secondary detail-favorite-button" aria-pressed="false">
+                        Save to Favorites
+                    </button>
+                    <!-- Only for the student who posted this listing -->
+                    <a id="detail-edit-link" href="my-listings.html" class="btn btn-secondary" hidden>Edit listing</a>
+                </div>
+            </div>
+
+            <section class="detail-description" aria-labelledby="detail-description-heading">
+                <h2 id="detail-description-heading">Description</h2>
+                <p id="detail-description"></p>
+            </section>
+        </article>
+
+        <!-- Other listings in the same category (filled in by details.js) -->
+        <section id="related-listings" class="related-listings" aria-labelledby="related-heading" hidden>
+            <div class="related-header">
+                <h2 id="related-heading">More in this category</h2>
+                <a id="related-see-all" href="index.html" class="related-see-all">See all</a>
+            </div>
+            <div id="related-grid" class="product-grid related-grid"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>UW Marketplace is a student-built prototype. It is not affiliated with or endorsed by the University of Wisconsin–Madison.</p>
+            <p>Sample listings are fictional. Accounts, favorites, and listings are stored only in this browser.</p>
+        </div>
+    </footer>
+
+    <script src="js/catalog.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/listing-store.js" defer></script>
+    <script src="js/favorites-store.js" defer></script>
+    <script src="js/listing-ui.js" defer></script>
+    <script src="js/details.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+/* listings.css — Create Listing and My Listings pages (owner: Muhammad Khujaev).
+   Builds on style.css (.card, .form-group, .btn, inputs, .form-message, .field-hint,
+   .error-message, .demo-note, .product-grid / .product-card, .empty-state). */
+
+/* Create Listing: centered form card, a bit wider than the login card */
+.form-card {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-6);
+}
+
+.form-card-header {
+    margin-bottom: var(--space-5);
+}
+
+.form-card-header h1 {
+    margin: 0 0 var(--space-1);
+}
+
+.form-card-header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.required-note {
+    margin: 0 0 var(--space-4);
+}
+
+.required-mark {
+    color: var(--uw-red);
+}
+
+.optional-tag {
+    color: var(--muted);
+    font-weight: normal;
+}
+
+/* Price, Category, Condition, Pickup in two columns on wider screens */
+.listing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+}
+
+/* Optional course code, folded away behind "Add a course code" */
+.optional-details {
+    margin-bottom: var(--space-4);
+}
+
+.optional-details summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--control-height);
+    color: var(--uw-red);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.optional-details[open] summary {
+    margin-bottom: var(--space-2);
+}
+
+/* Chosen photo: a preview with Replace and Remove */
+.image-preview {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    margin: var(--space-1) 0 var(--space-2);
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface-muted);
+}
+
+.image-preview img {
+    flex: 0 0 200px;
+    width: 200px;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+}
+
+.image-preview-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.image-preview-actions p {
+    margin: 0 0 var(--space-1);
+}
+
+/* Cancel + Post buttons */
+.listing-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+}
+
+.listing-actions .btn {
+    min-width: 140px;
+}
+
+/* Edit mode: shown instead of the form when the listing can't be edited */
+.listing-edit-error {
+    margin-bottom: var(--space-5);
+}
+
+.listing-edit-error .listing-actions {
+    justify-content: center;
+}
+
+/* Step 2: preview before saving */
+.listing-preview h2,
+.listing-success h2 {
+    margin: 0 0 var(--space-1);
+}
+
+.listing-preview h2:focus,
+#listing-page-heading:focus {
+    outline: none;
+}
+
+.listing-preview-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    margin: var(--space-4) 0;
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+}
+
+.listing-preview-body .posted-image {
+    border-radius: var(--radius);
+}
+
+/* After posting */
+.listing-success h2 {
+    margin: 0 0 var(--space-1);
+    color: var(--success);
+}
+
+.listing-success h2:focus {
+    outline: none;
+}
+
+.posted-preview {
+    display: flex;
+    gap: var(--space-4);
+    margin: var(--space-4) 0;
+    padding: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+}
+
+.posted-image {
+    flex: 0 0 140px;
+    border-radius: var(--radius);
+}
+
+.posted-info {
+    min-width: 0;
+}
+
+.posted-category {
+    margin: 0 0 var(--space-1);
+    color: var(--muted);
+    font-size: var(--text-sm);
+}
+
+.posted-title {
+    margin: 0;
+    font-size: var(--text-lg);
+    overflow-wrap: anywhere;
+}
+
+.posted-price {
+    margin: var(--space-1) 0 var(--space-3);
+    font-size: var(--text-xl);
+    font-weight: 700;
+}
+
+.posted-price.is-free {
+    color: var(--success);
+}
+
+.posted-facts {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    font-size: var(--text-sm);
+}
+
+.posted-facts > div {
+    display: contents;
+}
+
+.posted-facts dt {
+    color: var(--muted);
+}
+
+.posted-facts dd {
+    margin: 0;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.posted-description-label {
+    margin: var(--space-4) 0 var(--space-1);
+    font-weight: 600;
+}
+
+.posted-description {
+    margin: 0;
+    color: var(--text-secondary);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* The Delete confirmation dialog is styled by css/confirm-dialog.css */
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+    .form-card {
+        padding: var(--space-5) var(--space-4);
+    }
+
+    .listing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .listing-actions {
+        flex-direction: column-reverse;
+    }
+
+    .listing-actions .btn {
+        width: 100%;
+    }
+
+    .image-preview,
+    .posted-preview {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .image-preview img {
+        flex-basis: auto;
+        width: 100%;
+        max-height: 240px;
+    }
+
+    .listing-preview-body {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-3);
+    }
+
+    .listing-preview-body .posted-image {
+        max-height: 240px;
+    }
+
+    .posted-image {
+        flex-basis: auto;
+    }
+}

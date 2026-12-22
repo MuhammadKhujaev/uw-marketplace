@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell an Item | UW Marketplace</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth-guard.js"></script>
+    <link rel="stylesheet" href="css/accounts.css">
+    <link rel="stylesheet" href="css/listings.css">
+    <link rel="stylesheet" href="css/confirm-dialog.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">UW Marketplace</a>
+
+            <form id="site-search-form" class="header-search" action="index.html" method="get" role="search">
+                <label for="site-search" class="visually-hidden">Search listings</label>
+                <input type="search" id="site-search" name="q" placeholder="Search listings" autocomplete="off">
+                <button type="submit" class="header-search-button">Search</button>
+            </form>
+
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Browse</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="my-listings.html">My Listings</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="signup.html">Sign up</a></li>
+                    <li><a href="create-listing.html" class="nav-sell" aria-current="page">Sell an item</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <section class="card form-card">
+            <div class="form-card-header">
+                <h1 id="listing-page-heading" tabindex="-1">Sell an item</h1>
+                <p id="listing-page-intro">List textbooks, electronics, furniture, and more for other UW students.</p>
+            </div>
+
+            <!-- Errors that aren't about one field (e.g. storage full) -->
+            <p id="listing-message" class="form-message" role="status" hidden></p>
+
+            <!-- Edit mode only: shown instead of the form when this listing can't be edited -->
+            <div id="listing-edit-error" class="empty-state listing-edit-error" hidden>
+                <h2 id="listing-edit-error-title">This listing can't be edited</h2>
+                <p id="listing-edit-error-text"></p>
+                <div class="listing-actions">
+                    <a id="listing-edit-error-view" href="index.html" class="btn btn-secondary" hidden>View listing</a>
+                    <a href="my-listings.html" class="btn">Go to My Listings</a>
+                </div>
+            </div>
+
+            <form id="listing-form" novalidate>
+                <p class="field-hint required-note">Fields marked <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+
+                <div class="form-group">
+                    <label for="listing-title">Item name <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input type="text" id="listing-title" name="title" maxlength="80"
+                           placeholder="e.g. Desk lamp with USB port" autocomplete="off"
+                           aria-describedby="listing-title-error" required>
+                    <p id="listing-title-error" class="error-message"></p>
+                </div>
+
+                <div class="listing-grid">
+                    <div class="form-group">
+                        <label for="listing-price">Price ($) <span class="required-mark" aria-hidden="true">*</span></label>
+                        <input type="number" id="listing-price" name="price" min="0" max="10000" step="0.01"
+                               inputmode="decimal" placeholder="0.00"
+                               aria-describedby="listing-price-hint listing-price-error" required>
+                        <p id="listing-price-hint" class="field-hint">Enter 0 if it's free.</p>
+                        <p id="listing-price-error" class="error-message"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="listing-category">Category <span class="required-mark" aria-hidden="true">*</span></label>
+                        <!-- Choices are added from js/catalog.js -->
+                        <select id="listing-category" name="category" aria-describedby="listing-category-error" required>
+                            <option value="">Choose a category</option>
+                        </select>
+                        <p id="listing-category-error" class="error-message"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="listing-condition">Condition <span class="required-mark" aria-hidden="true">*</span></label>
+                        <!-- Choices are added from js/catalog.js -->
+                        <select id="listing-condition" name="condition" aria-describedby="listing-condition-error" required>
+                            <option value="">Choose a condition</option>
+                        </select>
+                        <p id="listing-condition-error" class="error-message"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="listing-pickup">Pickup area <span class="required-mark" aria-hidden="true">*</span></label>
+                        <!-- Choices are added from js/catalog.js -->
+                        <select id="listing-pickup" name="pickupArea" aria-describedby="listing-pickup-error" required>
+                            <option value="">Choose a pickup area</option>
+                        </select>
+                        <p id="listing-pickup-error" class="error-message"></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="listing-pickup-spot">Pickup landmark <span class="optional-tag">(optional)</span></label>
+                    <input type="text" id="listing-pickup-spot" name="pickupSpot" maxlength="60"
+                           placeholder="e.g. Memorial Union" autocomplete="off"
+                           aria-describedby="listing-pickup-spot-hint listing-pickup-spot-error">
+                    <p id="listing-pickup-spot-hint" class="field-hint">
+                        Name a busy public place to meet, like a library or student union.
+                        Don't enter a home address, room number, phone number, or email.
+                    </p>
+                    <p id="listing-pickup-spot-error" class="error-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="listing-description">Description <span class="required-mark" aria-hidden="true">*</span></label>
+                    <textarea id="listing-description" name="description" rows="5" maxlength="500"
+                              placeholder="Describe the item, its condition, and anything a buyer should know."
+                              aria-describedby="listing-description-hint listing-description-error" required></textarea>
+                    <p id="listing-description-hint" class="field-hint"><span id="description-count">0</span> / 500 characters</p>
+                    <p id="listing-description-error" class="error-message"></p>
+                </div>
+
+                <!-- Course code: tucked away unless it's useful (textbooks, school supplies) or already filled in -->
+                <details id="course-details" class="optional-details">
+                    <summary>Add a course code <span class="optional-tag">(optional)</span></summary>
+                    <div class="form-group">
+                        <label for="listing-course">Course code</label>
+                        <input type="text" id="listing-course" name="courseCode" maxlength="20"
+                               placeholder="e.g. CS 300" autocomplete="off"
+                               aria-describedby="listing-course-hint listing-course-error">
+                        <p id="listing-course-hint" class="field-hint">Only if the item is for a specific class.</p>
+                        <p id="listing-course-error" class="error-message"></p>
+                    </div>
+                </details>
+
+                <div class="form-group">
+                    <label for="listing-image">Photo <span class="optional-tag">(optional)</span></label>
+
+                    <!-- Shown once a photo is chosen -->
+                    <div id="image-preview" class="image-preview" hidden>
+                        <img id="image-preview-img" alt="Preview of your listing photo">
+                        <div class="image-preview-actions">
+                            <p id="image-preview-status" class="field-hint">This photo will appear on your listing.</p>
+                            <button type="button" id="replace-image" class="btn btn-secondary">Replace photo</button>
+                            <button type="button" id="remove-image" class="btn btn-secondary">Remove photo</button>
+                        </div>
+                    </div>
+
+                    <div id="image-picker" class="image-picker">
+                        <input type="file" id="listing-image" name="image"
+                               accept="image/jpeg,image/png,image/webp,image/gif"
+                               aria-describedby="listing-image-hint listing-image-error">
+                    </div>
+                    <p id="listing-image-hint" class="field-hint">JPG, PNG, WebP, or GIF, up to 5 MB.</p>
+                    <p id="listing-image-error" class="error-message" role="alert"></p>
+                </div>
+
+                <div class="listing-actions">
+                    <a href="index.html" id="cancel-listing" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" id="preview-listing" class="btn">Preview listing</button>
+                </div>
+            </form>
+
+            <!-- Step 2: check the listing before it is saved. The form above is only hidden,
+                 so "Back to editing" returns to everything exactly as it was entered. -->
+            <div id="listing-preview" class="listing-preview" hidden>
+                <h2 id="listing-preview-heading" tabindex="-1">Preview your listing</h2>
+                <p class="field-hint">This is how your listing will look to other students. Nothing is saved yet.</p>
+                <div id="listing-preview-body" class="listing-preview-body"></div>
+                <div class="listing-actions">
+                    <button type="button" id="back-to-edit" class="btn btn-secondary">Back to editing</button>
+                    <button type="button" id="post-listing" class="btn">Post listing</button>
+                </div>
+            </div>
+
+            <!-- Shown after a listing is saved -->
+            <div id="listing-success" class="listing-success" hidden>
+                <h2 id="listing-success-heading" tabindex="-1">Listing posted</h2>
+                <p id="listing-success-text">Your listing has been saved in this browser.</p>
+                <div id="posted-preview" class="posted-preview"></div>
+                <div class="listing-actions">
+                    <button type="button" id="post-another" class="btn btn-secondary">Post another listing</button>
+                    <a href="details.html" id="view-posted" class="btn btn-secondary">View listing</a>
+                    <a href="my-listings.html" class="btn">View my listings</a>
+                </div>
+            </div>
+
+            <p class="demo-note">
+                Demo only: listings are saved in this browser's storage for a classroom prototype.
+                They are not visible to other students or devices.
+            </p>
+        </section>
+
+        <!-- Asked before leaving the form with unsaved changes -->
+        <dialog id="discard-dialog" class="confirm-dialog" aria-labelledby="discard-dialog-title">
+            <form method="dialog" class="confirm-dialog-box">
+                <h2 id="discard-dialog-title">Discard your changes?</h2>
+                <p id="discard-dialog-text">What you've entered on this page will be lost.</p>
+                <div class="confirm-dialog-actions">
+                    <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Keep editing</button>
+                    <button type="submit" value="discard" id="confirm-discard" class="btn">Discard</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>UW Marketplace is a student-built prototype. It is not affiliated with or endorsed by the University of Wisconsin–Madison.</p>
+            <p>Sample listings are fictional. Accounts, favorites, and listings are stored only in this browser.</p>
+        </div>
+    </footer>
+
+    <script src="js/catalog.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/listing-store.js" defer></script>
+    <script src="js/listing-ui.js" defer></script>
+    <script src="js/accounts.js" defer></script>
+    <script src="js/listings.js" defer></script>
+</body>
+</html>

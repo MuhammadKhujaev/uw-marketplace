@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search | UW Marketplace</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth-guard.js"></script>
+    <script>
+        // Search lives on the homepage. Send old links and bookmarks there,
+        // keeping any search term (search.html?q=desk -> index.html?q=desk).
+        if (!document.documentElement.hidden) {
+            window.location.replace("index.html" + window.location.search);
+        }
+    </script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">UW Marketplace</a>
+
+            <form id="site-search-form" class="header-search" action="index.html" method="get" role="search">
+                <label for="site-search" class="visually-hidden">Search listings</label>
+                <input type="search" id="site-search" name="q" placeholder="Search listings" autocomplete="off">
+                <button type="submit" class="header-search-button">Search</button>
+            </form>
+
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Browse</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="my-listings.html">My Listings</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="signup.html">Sign up</a></li>
+                    <li><a href="create-listing.html" class="nav-sell">Sell an item</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <h1>Search</h1>
+        <p>Search and filters are on the Browse page.</p>
+        <p><a class="btn" href="index.html">Go to Browse</a></p>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>UW Marketplace is a student-built prototype. It is not affiliated with or endorsed by the University of Wisconsin–Madison.</p>
+            <p>Sample listings are fictional. Accounts, favorites, and listings are stored only in this browser.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+/* confirm-dialog.css — "Are you sure?" boxes (owner: Muhammad Khujaev).
+   Used by the Logout confirmation (every page; auth-guard.js adds this file
+   automatically) and the Delete confirmation on my-listings.html.
+   Buttons use .btn / .btn-secondary from style.css. */
+
+.confirm-dialog {
+    width: calc(100% - 32px);
+    max-width: 420px;
+    padding: 0;   /* padding lives on the form, so a click on the dialog itself = outside */
+    border: none;
+    border-radius: var(--radius-lg);
+    background-color: var(--surface);
+    color: var(--text);
+    box-shadow: 0 12px 40px rgba(16, 24, 40, 0.25);
+}
+
+.confirm-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.confirm-dialog-box {
+    padding: 24px;
+}
+
+.confirm-dialog-box h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-lg);
+}
+
+.confirm-dialog-box p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.confirm-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.confirm-dialog-actions .btn {
+    min-width: 110px;
+}
+
+/* Phones: full-width buttons, the main action on top */
+@media (max-width: 600px) {
+    .confirm-dialog-actions {
+        flex-direction: column-reverse;
+    }
+}

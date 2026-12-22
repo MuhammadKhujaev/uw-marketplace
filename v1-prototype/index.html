@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Listings | UW Marketplace</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">UW Marketplace</a>
+
+            <form id="site-search-form" class="header-search" action="index.html" method="get" role="search">
+                <label for="site-search" class="visually-hidden">Search listings</label>
+                <input type="search" id="site-search" name="q" placeholder="Search listings" autocomplete="off">
+                <button type="submit" class="header-search-button">Search</button>
+            </form>
+
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html" aria-current="page">Browse</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="my-listings.html">My Listings</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="signup.html">Sign up</a></li>
+                    <li><a href="create-listing.html" class="nav-sell">Sell an item</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <h1 class="visually-hidden">Browse listings</h1>
+
+        <div class="browse-layout">
+            <aside class="filters" aria-label="Categories and filters">
+                <nav class="category-nav" aria-labelledby="category-heading">
+                    <h2 id="category-heading" class="filter-heading">Categories</h2>
+                    <!-- Filled in from CATEGORIES in js/catalog.js -->
+                    <ul id="category-list" class="category-list"></ul>
+                </nav>
+
+                <button type="button" id="filters-toggle" class="btn btn-secondary filters-toggle"
+                        aria-expanded="false" aria-controls="filter-more">
+                    Filters<span id="filters-count"></span>
+                </button>
+
+                <div id="filter-more" class="filter-more">
+                    <fieldset class="filter-group">
+                        <legend class="filter-heading">Price</legend>
+                        <div class="price-range">
+                            <div>
+                                <label for="min-price">Min</label>
+                                <input type="text" id="min-price" inputmode="decimal" placeholder="$ Min"
+                                       autocomplete="off" aria-describedby="price-error">
+                            </div>
+                            <span class="price-range-dash" aria-hidden="true">–</span>
+                            <div>
+                                <label for="max-price">Max</label>
+                                <input type="text" id="max-price" inputmode="decimal" placeholder="$ Max"
+                                       autocomplete="off" aria-describedby="price-error">
+                            </div>
+                        </div>
+                        <p id="price-error" class="error-message" aria-live="polite"></p>
+                        <label class="check-option">
+                            <input type="checkbox" id="free-filter"> Free items only
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="filter-group">
+                        <legend class="filter-heading">Condition</legend>
+                        <!-- Filled in from CONDITIONS in js/catalog.js -->
+                        <div id="condition-list" class="check-list"></div>
+                    </fieldset>
+
+                    <div class="filter-group">
+                        <label for="pickup-filter" class="filter-heading">Pickup area</label>
+                        <select id="pickup-filter">
+                            <option value="">Any pickup area</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="course-filter" class="filter-heading">Course code</label>
+                        <input type="search" id="course-filter" placeholder="e.g. CS 300" autocomplete="off">
+                    </div>
+                </div>
+            </aside>
+
+            <section class="results" aria-labelledby="results-heading">
+                <div class="results-header">
+                    <div>
+                        <h2 id="results-heading" class="results-heading" tabindex="-1">All listings</h2>
+                        <p id="listing-count" class="results-count" aria-live="polite">Loading listings…</p>
+                    </div>
+                    <div class="sort-control">
+                        <label for="sort-select">Sort by</label>
+                        <select id="sort-select"></select>
+                    </div>
+                </div>
+
+                <div id="active-filters" class="active-filters" hidden>
+                    <ul id="active-filter-list" class="active-filter-list" aria-label="Active filters"></ul>
+                    <button type="button" id="clear-all-filters" class="btn-link">Clear all</button>
+                </div>
+
+                <div id="home-listing-grid" class="product-grid"></div>
+
+                <div id="no-listings" class="empty-state" hidden>
+                    <h3>No listings match these filters</h3>
+                    <p>Try different words, widen the price range, or clear the filters to see everything.</p>
+                    <button type="button" id="empty-clear-filters" class="btn btn-secondary">Clear all filters</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>UW Marketplace is a student-built prototype. It is not affiliated with or endorsed by the University of Wisconsin–Madison.</p>
+            <p>Sample listings are fictional. Accounts, favorites, and listings are stored only in this browser.</p>
+        </div>
+    </footer>
+
+    <script src="js/catalog.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/listing-store.js" defer></script>
+    <script src="js/favorites-store.js" defer></script>
+    <script src="js/listing-ui.js" defer></script>
+    <script src="js/marketplace.js" defer></script>
+</body>
+</html>

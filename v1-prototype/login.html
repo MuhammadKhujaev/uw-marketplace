@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | UW Marketplace</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth-guard.js"></script>
+    <link rel="stylesheet" href="css/accounts.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">UW Marketplace</a>
+
+            <form id="site-search-form" class="header-search" action="index.html" method="get" role="search">
+                <label for="site-search" class="visually-hidden">Search listings</label>
+                <input type="search" id="site-search" name="q" placeholder="Search listings" autocomplete="off">
+                <button type="submit" class="header-search-button">Search</button>
+            </form>
+
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Browse</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="my-listings.html">My Listings</a></li>
+                    <li><a href="login.html" aria-current="page">Log in</a></li>
+                    <li><a href="signup.html">Sign up</a></li>
+                    <li><a href="create-listing.html" class="nav-sell">Sell an item</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <section class="card auth-card">
+            <h1>Log in</h1>
+
+            <!-- Success / logout messages appear here -->
+            <p id="login-message" class="form-message" role="status" hidden></p>
+
+            <!-- Shown when nobody is logged in -->
+            <div id="login-view">
+                <form id="login-form" novalidate>
+                    <div class="form-group">
+                        <label for="login-email">Email address</label>
+                        <input type="email" id="login-email" name="email"
+                               placeholder="netid@wisc.edu" autocomplete="email"
+                               aria-describedby="login-email-error" required>
+                        <p id="login-email-error" class="error-message"></p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-field">
+                            <input type="password" id="login-password" name="password"
+                                   autocomplete="current-password"
+                                   aria-describedby="login-password-error" required>
+                            <button type="button" class="toggle-password" data-target="login-password"
+                                    aria-controls="login-password" aria-label="Show password">Show</button>
+                        </div>
+                        <p id="login-password-error" class="error-message"></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-block">Log in</button>
+                </form>
+
+                <p class="auth-divider">New to UW Marketplace?</p>
+                <div class="auth-options">
+                    <a href="signup.html" class="btn btn-secondary btn-block">Create an account</a>
+                    <button type="button" id="guest-button" class="btn btn-secondary btn-block">Browse without an account</button>
+                </div>
+                <p class="field-hint auth-guest-hint">Anyone can browse and search listings. Log in to sell items and save favorites.</p>
+            </div>
+
+            <!-- Shown when a user is logged in -->
+            <div id="signed-in-view" hidden>
+                <p>You are signed in as <strong id="signed-in-email"></strong>.</p>
+                <div class="auth-options">
+                    <a href="index.html" class="btn btn-block">Browse listings</a>
+                    <button type="button" id="logout-button" class="btn btn-secondary btn-block">Log out</button>
+                </div>
+            </div>
+
+            <p class="demo-note">
+                Demo only: log in with an account you created on the Sign Up page.
+                This is a classroom prototype, not real UW–Madison authentication.
+                Use a demo password, never your real NetID password.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>UW Marketplace is a student-built prototype. It is not affiliated with or endorsed by the University of Wisconsin–Madison.</p>
+            <p>Sample listings are fictional. Accounts, favorites, and listings are stored only in this browser.</p>
+        </div>
+    </footer>
+
+    <script src="js/accounts.js" defer></script>
+</body>
+</html>

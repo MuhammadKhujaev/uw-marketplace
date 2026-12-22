@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Listings | UW Marketplace</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth-guard.js"></script>
+    <link rel="stylesheet" href="css/accounts.css">
+    <link rel="stylesheet" href="css/listings.css">
+    <link rel="stylesheet" href="css/confirm-dialog.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">UW Marketplace</a>
+
+            <form id="site-search-form" class="header-search" action="index.html" method="get" role="search">
+                <label for="site-search" class="visually-hidden">Search listings</label>
+                <input type="search" id="site-search" name="q" placeholder="Search listings" autocomplete="off">
+                <button type="submit" class="header-search-button">Search</button>
+            </form>
+
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Browse</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="my-listings.html" aria-current="page">My Listings</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="signup.html">Sign up</a></li>
+                    <li><a href="create-listing.html" class="nav-sell">Sell an item</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <div class="page-header">
+            <div>
+                <h1 id="my-listings-heading" tabindex="-1">My listings</h1>
+                <p id="my-listings-count" class="page-subtitle"></p>
+            </div>
+            <a href="create-listing.html" id="my-listings-sell" class="btn">Sell an item</a>
+        </div>
+
+        <!-- "Listing deleted" and error messages -->
+        <p id="my-listings-message" class="form-message" role="status" hidden></p>
+
+        <!-- Filled in by listings.js -->
+        <div id="my-listings-grid" class="product-grid"></div>
+
+        <!-- Shown when this student has no listings -->
+        <section id="my-listings-empty" class="empty-state" hidden>
+            <h2>You haven't posted any listings yet</h2>
+            <p>Sell textbooks, electronics, furniture, and more to other UW students.</p>
+            <a href="create-listing.html" class="btn">Sell an item</a>
+        </section>
+
+        <p class="demo-note">
+            Demo only: listings are saved in this browser's storage for a classroom prototype.
+        </p>
+
+        <!-- Delete confirmation (built-in HTML <dialog>) -->
+        <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-dialog-title">
+            <form method="dialog" class="confirm-dialog-box">
+                <h2 id="delete-dialog-title">Delete this listing?</h2>
+                <p>"<strong id="delete-dialog-name"></strong>" will be removed from your listings. This can't be undone.</p>
+                <div class="confirm-dialog-actions">
+                    <button type="submit" value="cancel" class="btn btn-secondary" autofocus>Cancel</button>
+                    <button type="submit" value="delete" id="confirm-delete" class="btn">Delete</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>UW Marketplace is a student-built prototype. It is not affiliated with or endorsed by the University of Wisconsin–Madison.</p>
+            <p>Sample listings are fictional. Accounts, favorites, and listings are stored only in this browser.</p>
+        </div>
+    </footer>
+
+    <script src="js/catalog.js" defer></script>
+    <script src="js/listing-store.js" defer></script>
+    <script src="js/listing-ui.js" defer></script>
+    <script src="js/accounts.js" defer></script>
+    <script src="js/listings.js" defer></script>
+</body>
+</html>

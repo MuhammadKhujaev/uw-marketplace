@@ -1,0 +1,59 @@
+# ---------- Operating system ----------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---------- Editors ----------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ---------- Temporary files and logs ----------
+*.tmp
+*.temp
+*.bak
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+.cache/
+
+# ---------- Dependencies ----------
+node_modules/
+.pnpm-store/
+.venv/
+venv/
+__pycache__/
+
+# ---------- Build output (V2) ----------
+dist/
+build/
+out/
+.next/
+coverage/
+
+# ---------- Environment and secrets (V2) ----------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ---------- Test output ----------
+tests/v1/screenshots/
+
+# ---------- Local tooling ----------
+.claude/settings.local.json
+# Editor-extension runtime files (not part of the project)
+.github/modernize/

@@ -1,0 +1,15 @@
+{
+  "name": "uw-marketplace-v1-tests",
+  "private": true,
+  "description": "Browser tests and screenshots for the V1 prototype. Not part of the site.",
+  "type": "module",
+  "scripts": {
+    "test": "node e2e.mjs",
+    "screenshots": "node screenshots.mjs",
+    "photos": "node photos.mjs",
+    "photos:optimize": "node photos.mjs optimize"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

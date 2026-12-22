@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | UW Marketplace</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth-guard.js"></script>
+    <link rel="stylesheet" href="css/accounts.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="index.html">UW Marketplace</a>
+
+            <form id="site-search-form" class="header-search" action="index.html" method="get" role="search">
+                <label for="site-search" class="visually-hidden">Search listings</label>
+                <input type="search" id="site-search" name="q" placeholder="Search listings" autocomplete="off">
+                <button type="submit" class="header-search-button">Search</button>
+            </form>
+
+            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+            <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Browse</a></li>
+                    <li><a href="favorites.html">Favorites</a></li>
+                    <li><a href="my-listings.html">My Listings</a></li>
+                    <li><a href="login.html">Log in</a></li>
+                    <li><a href="signup.html" aria-current="page">Sign up</a></li>
+                    <li><a href="create-listing.html" class="nav-sell">Sell an item</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <section class="card auth-card">
+            <h1>Create an account</h1>
+
+            <!-- Success message appears here -->
+            <p id="signup-message" class="form-message" role="status" hidden></p>
+
+            <form id="signup-form" novalidate>
+                <div class="form-group">
+                    <label for="signup-name">Full name</label>
+                    <input type="text" id="signup-name" name="name" autocomplete="name"
+                           aria-describedby="signup-name-error" required>
+                    <p id="signup-name-error" class="error-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-email">UW–Madison email</label>
+                    <input type="email" id="signup-email" name="email"
+                           placeholder="netid@wisc.edu" autocomplete="email"
+                           aria-describedby="signup-email-error" required>
+                    <p id="signup-email-error" class="error-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <div class="password-field">
+                        <input type="password" id="signup-password" name="password"
+                               autocomplete="new-password" minlength="8"
+                               aria-describedby="signup-password-hint signup-password-error" required>
+                        <button type="button" class="toggle-password" data-target="signup-password"
+                                aria-controls="signup-password" aria-label="Show password">Show</button>
+                    </div>
+                    <div id="signup-password-hint" class="field-hint">
+                        Password must include:
+                        <ul class="password-rules">
+                            <li data-rule="length">At least 8 characters</li>
+                            <li data-rule="upper">An uppercase letter (A–Z)</li>
+                            <li data-rule="lower">A lowercase letter (a–z)</li>
+                            <li data-rule="number">A number (0–9)</li>
+                            <li data-rule="special">A special character (e.g. ! @ # $)</li>
+                        </ul>
+                    </div>
+                    <p id="signup-password-error" class="error-message"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm password</label>
+                    <div class="password-field">
+                        <input type="password" id="signup-confirm" name="confirm"
+                               autocomplete="new-password"
+                               aria-describedby="signup-confirm-error" required>
+                        <button type="button" class="toggle-password" data-target="signup-confirm"
+                                aria-controls="signup-confirm" aria-label="Show password">Show</button>
+                    </div>
+                    <p id="signup-confirm-error" class="error-message"></p>
+                </div>
+
+                <button type="submit" class="btn btn-block">Create account</button>
+            </form>
+
+            <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+
+            <p class="demo-note">
+                Demo only: this creates a test account for a classroom prototype,
+                not a real UW–Madison account. Use a made-up demo password, never your real
+                NetID password. The account is saved only in this browser, and the password
+                itself is never stored.
+            </p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p>UW Marketplace is a student-built prototype. It is not affiliated with or endorsed by the University of Wisconsin–Madison.</p>
+            <p>Sample listings are fictional. Accounts, favorites, and listings are stored only in this browser.</p>
+        </div>
+    </footer>
+
+    <script src="js/accounts.js" defer></script>
+</body>
+</html>

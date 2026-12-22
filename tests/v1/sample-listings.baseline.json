@@ -1,0 +1,146 @@
+[
+  {
+    "id": "1",
+    "title": "CS 300 Java Textbook Bundle (2 books)",
+    "description": "Two Java programming textbooks I used for CS 300. Light pencil marks in the first few chapters, spines intact, no missing pages.",
+    "fileName": "sample-01-cs300-java-textbooks.jpg"
+  },
+  {
+    "id": "2",
+    "title": "TI-84 Plus CE Graphing Calculator",
+    "description": "Works perfectly and holds a charge for about a week. Comes with the charging cable and slide-on cover. A few scuffs on the back.",
+    "fileName": "sample-02-ti84-plus-ce-calculator.jpg"
+  },
+  {
+    "id": "3",
+    "title": "Mesh Ergonomic Desk Chair",
+    "description": "Adjustable height and armrests with lumbar support. The fabric on one armrest is worn, but the chair is sturdy. You'll need a car or a friend to carry it.",
+    "fileName": "sample-03-mesh-desk-chair.jpg"
+  },
+  {
+    "id": "4",
+    "title": "Engineering Graph Paper Pads (pack of 3)",
+    "description": "Three unopened pads of green engineering computation paper, 100 sheets each. Bought too many for the semester.",
+    "fileName": "sample-04-graph-paper-pads.jpg"
+  },
+  {
+    "id": "5",
+    "title": "LED Desk Lamp with USB Charging Port",
+    "description": "Three brightness levels and a flexible neck. The USB port on the base is handy for charging a phone overnight.",
+    "fileName": "sample-05-led-desk-lamp.jpg"
+  },
+  {
+    "id": "6",
+    "title": "Sony WH-CH720N Wireless Headphones",
+    "description": "Noise canceling works well for studying. Battery still lasts about 30 hours. Includes the original case and USB-C cable.",
+    "fileName": "sample-06-sony-headphones.jpg"
+  },
+  {
+    "id": "7",
+    "title": "Calculus: Early Transcendentals (Stewart, 8th ed.)",
+    "description": "Hardcover. Some highlighting in chapters 2 and 3, otherwise clean. Also works for MATH 222.",
+    "fileName": "sample-07-stewart-calculus-textbook.jpg"
+  },
+  {
+    "id": "8",
+    "title": "Laptop Backpack (fits 15-inch laptops)",
+    "description": "Padded laptop sleeve, water bottle pocket, and a luggage strap. Zippers all work. Small stain on the bottom.",
+    "fileName": "sample-08-laptop-backpack.jpg"
+  },
+  {
+    "id": "9",
+    "title": "Organic Chemistry Textbook (Klein, 4th ed.)",
+    "description": "Barely used, no writing inside. Comes with the unused solutions manual.",
+    "fileName": "sample-09-klein-organic-chemistry.jpg"
+  },
+  {
+    "id": "10",
+    "title": "Principles of Microeconomics (Mankiw)",
+    "description": "Older edition with highlighting throughout. Still useful for practice problems. Free to whoever can pick it up first.",
+    "fileName": "sample-10-mankiw-microeconomics.jpg"
+  },
+  {
+    "id": "11",
+    "title": "24-inch Dell Monitor with HDMI Cable",
+    "description": "1080p, adjustable stand, no dead pixels. Great as a second screen for coding or writing papers.",
+    "fileName": "sample-11-dell-24-monitor.jpg"
+  },
+  {
+    "id": "12",
+    "title": "TI-30XS MultiView Scientific Calculator",
+    "description": "Solar and battery powered. Allowed on most exams that don't permit graphing calculators.",
+    "fileName": "sample-12-ti30xs-calculator.jpg"
+  },
+  {
+    "id": "13",
+    "title": "White 5-Shelf Bookcase",
+    "description": "About 6 feet tall. Already assembled, so you'll need a car or a truck. One shelf has a small chip on the edge.",
+    "fileName": "sample-13-white-bookcase.jpg"
+  },
+  {
+    "id": "14",
+    "title": "Full-Size Futon with Black Cover",
+    "description": "Folds flat into a bed. Metal frame with a washable cover. Must be picked up by December 22.",
+    "fileName": "sample-14-futon.jpg"
+  },
+  {
+    "id": "15",
+    "title": "Compact Mini Fridge (3.1 cu ft)",
+    "description": "Small freezer compartment and an adjustable thermostat. Quiet enough for a dorm room. Cleaned and defrosted.",
+    "fileName": "sample-15-mini-fridge.jpg"
+  },
+  {
+    "id": "16",
+    "title": "700 W Microwave",
+    "description": "Works fine, turntable included. Fits on a small counter or the top of a mini fridge.",
+    "fileName": "sample-16-microwave.jpg"
+  },
+  {
+    "id": "17",
+    "title": "Plastic Storage Bins with Lids (set of 4)",
+    "description": "Clear bins that slide under a dorm bed. One lid is cracked but still closes. Free, I'm moving out.",
+    "fileName": "sample-17-storage-bins.jpg"
+  },
+  {
+    "id": "18",
+    "title": "Lab Coat (size M) and Splash Goggles",
+    "description": "Bought for general chemistry lab but ended up with a spare set. Coat still has the tags on.",
+    "fileName": "sample-18-lab-coat-goggles.jpg"
+  },
+  {
+    "id": "19",
+    "title": "Trek FX 2 Hybrid Bike (medium frame)",
+    "description": "Fits riders about 5'6\" to 5'11\". Tuned up in September with new brake pads. Comes with a rear rack.",
+    "fileName": "sample-19-trek-hybrid-bike.jpg"
+  },
+  {
+    "id": "20",
+    "title": "Kryptonite U-Lock with Cable",
+    "description": "Includes two keys and a 4-foot cable for the front wheel. Mounting bracket included.",
+    "fileName": "sample-20-kryptonite-u-lock.jpg"
+  },
+  {
+    "id": "21",
+    "title": "Columbia Winter Parka (women's M)",
+    "description": "Warm, waterproof, with a removable hood. Worn one winter. Dark green.",
+    "fileName": "sample-21-winter-parka.jpg"
+  },
+  {
+    "id": "22",
+    "title": "Insulated Winter Boots (men's 10)",
+    "description": "Rated for cold weather and good on icy sidewalks. Some salt marks on the leather, soles in great shape.",
+    "fileName": "sample-22-winter-boots.jpg"
+  },
+  {
+    "id": "23",
+    "title": "Catan Board Game (complete)",
+    "description": "All pieces counted and bagged. Box corners are a little worn.",
+    "fileName": "sample-23-catan-board-game.jpg"
+  },
+  {
+    "id": "24",
+    "title": "Moving Boxes and Packing Paper",
+    "description": "About 12 flattened boxes in different sizes plus a stack of packing paper. Free, just take them all.",
+    "fileName": "sample-24-moving-boxes.jpg"
+  }
+]

@@ -15,7 +15,7 @@ No backend, database, build step, or external dependencies.
 ## Features
 
 - Public browsing: anyone can open the homepage, search, filter, and view item details without an account
-- 24 fictional sample listings across 8 categories
+- 24 fictional sample listings across 8 categories, each with a photo
 - Search box in the header on every page
 - Homepage sidebar (a category strip and a Filters panel on small screens) with:
   category, price range, free items, condition, pickup area, and course code
@@ -81,7 +81,9 @@ Textbooks and course materials · Electronics · Furniture · Dorm and household
 
 ## Sample listing photos
 
-The 24 sample listings currently show a neutral "No photo" placeholder. [`assets/listings/MANIFEST.md`](assets/listings/MANIFEST.md) lists each listing's ID, title, file name, and suggested photo subject. To add a photo: put the file in `assets/listings/`, set the listing's `imageFile` in `js/data.js`, and credit it in `assets/listings/CREDITS.md` (details in [`assets/listings/README.md`](assets/listings/README.md)).
+Each of the 24 sample listings has a photo in `assets/listings/`, named as in [`assets/listings/MANIFEST.md`](assets/listings/MANIFEST.md) and set through `imageFile` in `js/data.js`. Photos are JPEGs of at most 1200 × 900 px and under 250 KB, padded to 4:3 so cards never crop the product, with all metadata removed. Student listings without a photo still show the neutral "No photo" placeholder.
+
+**Photo permissions:** only 4 of the 24 photos have a verified license (listings 8 and 24 from Pexels; listings 3 and 12 from Wikimedia Commons under CC BY-SA 4.0, which requires credit). The other 20 are marked "Unknown, not verified" in [`assets/listings/CREDITS.md`](assets/listings/CREDITS.md). Confirm permission or replace them before publishing the site. Credits are shown on the site's Photo credits page (`credits.html`, linked in every footer). To replace or add photos, see [`assets/listings/README.md`](assets/listings/README.md).
 
 ## Tests
 
@@ -103,6 +105,7 @@ v1-prototype/
 ├── signup.html           # Sign up
 ├── create-listing.html   # Create listing; ?edit=<id> edits your own listing
 ├── my-listings.html      # My listings
+├── credits.html          # Photo credits (built from assets/listings/CREDITS.md; linked in every footer)
 ├── css/
 │   ├── style.css          # Design system (tokens, header, buttons, forms, cards) + homepage and details
 │   ├── accounts.css       # Login and sign-up
@@ -112,7 +115,7 @@ v1-prototype/
 │   ├── catalog.js         # Categories, conditions, pickup areas (shared by data, form, filters)
 │   ├── auth-guard.js      # Session state, page access rules, navigation
 │   ├── accounts.js        # Simulated sign-up and login (PBKDF2 password verifier)
-│   ├── data.js            # 24 fictional sample listings (photos assigned with imageFile)
+│   ├── data.js            # 24 fictional sample listings (photos set with imageFile)
 │   ├── listing-store.js   # Saving, reading, updating, and deleting student-created listings
 │   ├── listing-ui.js      # Shared price/date format, photo placeholder, product card, favorite heart
 │   ├── listings.js        # Create / edit listing (preview, photo, landmark) and my listings pages
@@ -122,7 +125,7 @@ v1-prototype/
 │   └── favorites.js       # Favorites page
 ├── assets/
 │   ├── favicon.svg
-│   └── listings/          # Sample listing photos: README, MANIFEST (file names), CREDITS
+│   └── listings/          # 24 sample listing photos, plus README, MANIFEST (file names), CREDITS
 └── README.md
 ```
 
@@ -143,7 +146,7 @@ Built by **Muhammad Khujaev** and **Aqil Salehi** for CS571 at UW–Madison.
 **Shared**
 - `css/style.css`, `README.md`, and final integration and testing
 
-Later polish in this repository (V1.1 design system, navigation, and public browsing; V1.2 marketplace filters, sorting, product cards, and the expanded sample data; V1.3 item details, listing preview, and listing editing) built on this work without changing the original features.
+Later polish in this repository (V1.1 design system, navigation, and public browsing; V1.2 marketplace filters, sorting, product cards, and the expanded sample data; V1.3 item details, listing preview, and listing editing; V1.4 sample listing photos) built on this work without changing the original features.
 
 ## Note
 

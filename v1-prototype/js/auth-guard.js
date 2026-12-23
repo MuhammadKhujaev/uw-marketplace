@@ -42,6 +42,7 @@ const PAGE_ACCESS = {
     "index.html": "public",
     "search.html": "public",
     "details.html": "public",
+    "credits.html": "public",
     "favorites.html": "member",
     "create-listing.html": "member",
     "my-listings.html": "member"

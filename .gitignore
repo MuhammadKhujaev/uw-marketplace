@@ -50,6 +50,11 @@ coverage/
 *.pem
 *.key
 
+# ---------- Original photos (V1.4) ----------
+# Unoptimized source photos stay local; only the optimized copies in
+# v1-prototype/assets/listings/ are committed.
+/Images/
+
 # ---------- Test output ----------
 tests/v1/screenshots/
 

@@ -7,7 +7,8 @@
     "test": "node e2e.mjs",
     "screenshots": "node screenshots.mjs",
     "photos": "node photos.mjs",
-    "photos:optimize": "node photos.mjs optimize"
+    "photos:optimize": "node photos.mjs optimize",
+    "photos:credits": "node photos.mjs credits"
   },
   "devDependencies": {
     "puppeteer-core": "^26.3.0"

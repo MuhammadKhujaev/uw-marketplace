@@ -48,7 +48,19 @@ for (const vp of viewports) {
   page.on("dialog", d => (d.type() === "beforeunload" ? d.accept() : d.dismiss()));
   await page.setViewport({ width: vp.width, height: vp.height, isMobile: vp.isMobile, hasTouch: vp.isMobile });
   const go = p => page.goto(BASE + p, { waitUntil: "networkidle0" });
+  // Photos load lazily (as a visitor scrolls), so scroll through the page first and wait for them.
+  const loadAllImages = async () => {
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight / 2) {
+        window.scrollTo(0, y);
+        await new Promise(r => setTimeout(r, 60));
+      }
+      window.scrollTo(0, 0);
+      await Promise.all([...document.images].map(i => (i.complete ? null : new Promise(r => { i.onload = i.onerror = r; }))));
+    });
+  };
   const shot = async name => {
+    await loadAllImages();
     await sleep(200);
     await page.screenshot({ path: path.join(OUT, `${name}-${vp.name}.png`), fullPage: true });
   };
@@ -74,6 +86,7 @@ for (const vp of viewports) {
   await go("details.html?id=999");    await shot("04-details-not-found");
   await go("login.html");             await shot("05-login");
   await go("my-listings.html");       await shot("06-login-required");
+  await go("credits.html");           await shot("09-photo-credits");
   await go("signup.html");
   await page.type("#signup-password", "abc1");
   await page.click("#signup-form button[type=submit]");
@@ -134,6 +147,7 @@ const widthPage = await widthContext.newPage();
 for (const [w, h] of [[320, 640], [390, 844], [768, 1024], [1024, 768], [1440, 900]]) {
   await widthPage.setViewport({ width: w, height: h, isMobile: w < 768, hasTouch: w < 768 });
   await widthPage.goto(BASE + "index.html", { waitUntil: "networkidle0" });
+  await widthPage.evaluate(async () => { await Promise.all([...document.images].slice(0, 12).map(i => { i.loading = "eager"; return i.complete ? null : new Promise(r => { i.onload = i.onerror = r; }); })); });
   await sleep(200);
   await widthPage.screenshot({ path: path.join(OUT, `20-home-${w}px.png`) });
 }

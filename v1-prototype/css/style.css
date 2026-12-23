@@ -1246,6 +1246,46 @@ input[type="file"]::file-selector-button {
     font-weight: 500;
 }
 
+/* Photo credits page (credits.html) */
+
+.site-footer a {
+    color: inherit;
+}
+
+.credits-note {
+    max-width: 75ch;
+    color: var(--text-secondary);
+}
+
+.credits-table {
+    width: 100%;
+    margin-top: var(--space-5);
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    font-size: var(--text-sm);
+}
+
+.credits-table th,
+.credits-table td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.credits-table th {
+    background-color: var(--surface-muted);
+}
+
+.credits-file {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: var(--text-xs);
+}
+
 /* ---------- 6. Responsive ---------- */
 
 /* Tablets and phones: the sidebar becomes a category strip + a Filters panel */
@@ -1395,6 +1435,45 @@ input[type="file"]::file-selector-button {
 }
 
 @media (max-width: 600px) {
+    /* Credits: each photo becomes a small card */
+    .credits-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+    }
+
+    .credits-table,
+    .credits-table tbody,
+    .credits-table tr,
+    .credits-table td {
+        display: block;
+    }
+
+    .credits-table tr {
+        border-bottom: 1px solid var(--border-strong);
+    }
+
+    .credits-table td {
+        border-bottom: 0;
+        padding: var(--space-1) var(--space-3);
+    }
+
+    .credits-table td:first-child {
+        padding-top: var(--space-3);
+        font-weight: 600;
+    }
+
+    .credits-table td:last-child {
+        padding-bottom: var(--space-3);
+    }
+
+    .credits-table td:not(:first-child)::before {
+        content: attr(data-label) ": ";
+        color: var(--muted);
+    }
+
     .container {
         padding: var(--space-4) var(--space-4) 0;
     }

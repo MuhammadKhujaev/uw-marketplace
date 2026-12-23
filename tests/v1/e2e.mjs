@@ -64,7 +64,22 @@ await page.setViewport({ width: 1280, height: 800 });
 watch(page);
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const go = p => page.goto(BASE + p, { waitUntil: "networkidle0" });
+// Chrome occasionally swaps a page's frame while Puppeteer starts the next page load, and
+// Puppeteer then reports "Navigating frame was detached" (about 1 in 4 full runs, at random
+// places; never in focused repeats, with or without photos). A plain page load that hits exactly
+// this error is retried once and listed at the end of the run. Every check still has to pass.
+const retriedLoads = [];
+async function gotoRetry(p, target) {
+  try {
+    return await p.goto(target, { waitUntil: "networkidle0" });
+  } catch (error) {
+    if (!/frame was detached/i.test(error.message)) throw error;
+    retriedLoads.push(target.replace(BASE, ""));
+    await sleep(300);
+    return p.goto(target, { waitUntil: "networkidle0" });
+  }
+}
+const go = p => gotoRetry(page, BASE + p);
 const url = () => page.url().replace(BASE, "");
 const text = sel => page.$eval(sel, e => e.textContent.trim()).catch(() => null);
 const visible = sel => page.$eval(sel, e => !e.closest("[hidden]") && e.getClientRects().length > 0).catch(() => false);
@@ -146,9 +161,14 @@ try {
   check("Visitor nav: Browse, Log in, Sign up, Sell an item", JSON.stringify(await navLinks()) === JSON.stringify(["Browse", "Log in", "Sign up", "Sell an item"]), JSON.stringify(await navLinks()));
   check(`All ${SAMPLE_COUNT} sample listings shown`, (await count()) === `${SAMPLE_COUNT} listings`, await count());
   check("Default order starts with sample listing 1", (await cardIds())[0] === "1");
-  const imgCount = await page.$$eval("#home-listing-grid img", is => is.length);
-  const placeholderCount = await page.$$eval("#home-listing-grid .listing-image-placeholder", ps => ps.length);
-  check("Sample listings use the neutral placeholder (no photos assigned)", imgCount === 0 && placeholderCount === SAMPLE_COUNT, `${imgCount} images, ${placeholderCount} placeholders`);
+  const cardPhotos = await page.$$eval("#home-listing-grid .product-card", cs => cs.map(c => ({
+    id: new URL(c.querySelector(".product-link").href).searchParams.get("id"),
+    src: c.querySelector("img") ? c.querySelector("img").getAttribute("src") : ""
+  })));
+  const wrongPhotos = cardPhotos.filter(c => c.src !== "assets/listings/" + (BASELINE.find(b => b.id === c.id) || {}).fileName).map(c => c.id);
+  check(`All ${SAMPLE_COUNT} sample cards show their own photo`, cardPhotos.length === SAMPLE_COUNT && wrongPhotos.length === 0, wrongPhotos.join(", "));
+  const firstPhotosLoaded = await page.$$eval("#home-listing-grid .product-card img", is => is.slice(0, 4).every(i => i.complete && i.naturalWidth > 0));
+  check("Photos at the top of the homepage load", firstPhotosLoaded);
   const ratios = await page.$$eval("#home-listing-grid .listing-image", es => [...new Set(es.map(e => { const r = e.getBoundingClientRect(); return (r.width / r.height).toFixed(2); }))]);
   check("Every photo area is 4:3", ratios.length === 1 && ratios[0] === "1.33", ratios.join(","));
   check("No emoji in listing cards", !/\p{Extended_Pictographic}/u.test(await text("#home-listing-grid")));
@@ -182,6 +202,7 @@ try {
   check("Missing id shows the not-found state", await visible("#details-error"));
   await go("search.html?q=headphones");
   check("Old search.html links redirect with the query", url() === "index.html?q=headphones" && (await count()) === "1 listing", url());
+  check("Search results show the listing's photo", await page.$eval("#home-listing-grid .product-card img", i => i.getAttribute("src") === "assets/listings/sample-06-sony-headphones.jpg" && i.complete && i.naturalWidth > 0));
 
   for (const p of ["favorites.html", "create-listing.html", "my-listings.html"]) {
     await go(p);
@@ -195,6 +216,7 @@ try {
 
   section("Every sample listing has a working details page");
   const broken = [];
+  const brokenPhotos = [];
   const sampleData = await page.evaluate(() => window.marketplaceListings.map(l => ({ id: String(l.id), title: l.title, price: l.price, seller: l.seller })));
   check(`Sample data has ${SAMPLE_COUNT} listings with ids 1–${SAMPLE_COUNT}`, JSON.stringify(sampleData.map(l => l.id)) === JSON.stringify(SAMPLE_IDS));
   check("Sample listing ids are unique", new Set(sampleData.map(l => l.id)).size === SAMPLE_COUNT);
@@ -214,14 +236,20 @@ try {
       category: document.querySelector("#detail-category").textContent,
       sample: !document.querySelector("#detail-sample-note").hidden,
       posted: document.querySelector("#detail-posted").textContent,
-      tab: document.title
+      tab: document.title,
+      photo: (() => { const i = document.querySelector("#detail-image img"); return i ? { src: i.getAttribute("src"), alt: i.alt, loaded: i.complete && i.naturalWidth > 0, ratio: +(i.naturalWidth / i.naturalHeight).toFixed(2) } : null; })()
     }));
+    const expectedFile = "assets/listings/" + BASELINE.find(b => b.id === l.id).fileName;
+    if (!shown.photo || shown.photo.src !== expectedFile || shown.photo.alt !== l.title || !shown.photo.loaded || shown.photo.ratio !== 1.33) {
+      brokenPhotos.push(l.id + (shown.photo ? ` (${shown.photo.src}, ratio ${shown.photo.ratio})` : " (no photo)"));
+    }
     const expectedPrice = l.price === 0 ? "Free" : "$" + l.price;
     if (shown.title !== l.title || shown.price !== expectedPrice || shown.seller !== l.seller || !shown.category || !shown.sample || !shown.posted || shown.tab !== l.title + " | UW Marketplace") {
       broken.push(l.id);
     }
   }
   check(`All ${SAMPLE_COUNT} details pages show title, price, seller, category, date, and sample label`, broken.length === 0, broken.length ? "broken: " + broken.join(", ") : "");
+  check(`All ${SAMPLE_COUNT} details pages load their own 4:3 photo, with the title as alt text`, brokenPhotos.length === 0, brokenPhotos.join("; "));
 
   // ---------- Search, categories, filters, sorting ----------
   section("Keyword search");
@@ -348,7 +376,7 @@ try {
   const other = await browser.createBrowserContext();
   const friend = await other.newPage();
   watch(friend);
-  await friend.goto(BASE + sharedUrl, { waitUntil: "networkidle0" });
+  await gotoRetry(friend, BASE + sharedUrl);
   const friendState = await friend.evaluate(() => ({
     ids: [...document.querySelectorAll("#home-listing-grid .product-link")].map(a => new URL(a.href).searchParams.get("id")),
     q: document.querySelector("#site-search").value,
@@ -390,6 +418,14 @@ try {
 
   // ---------- Sign up ----------
   section("Sign up");
+  for (const [p, form] of [["login.html", "#login-form"], ["signup.html", "#signup-form"]]) {
+    await go(p);
+    const notice = await page.evaluate(f => {
+      const n = document.querySelector(".auth-demo-notice");
+      return n && n.getClientRects().length > 0 && n.compareDocumentPosition(document.querySelector(f)) & Node.DOCUMENT_POSITION_FOLLOWING ? n.textContent : "";
+    }, form);
+    check(`${p}: a visible notice above the form says sign-in is simulated and not to use a real NetID password`, /simulated/i.test(notice) && /never (enter|use) your real NetID password/i.test(notice), notice.trim().replace(/\s+/g, " "));
+  }
   await go("signup.html");
   await page.click("#signup-form button[type=submit]");
   check("Empty form shows 4 field errors", (await page.$$eval("#signup-form .error-message", ps => ps.filter(p => p.textContent).length)) === 4);
@@ -464,6 +500,7 @@ try {
   const favCount = Number((await text("#favorites-count")).split(" ")[0]);
   check("Favorites page lists the saved listings", favCount >= 2, await text("#favorites-count"));
   check("Favorites cards use h2 under the page h1", (await page.$$eval("#favorites-grid h2", h => h.length)) === favCount);
+  check("Favorites cards show their photos", await page.$$eval("#favorites-grid .product-card", cs => cs.every(c => { const i = c.querySelector("img"); return i && i.getAttribute("src").startsWith("assets/listings/sample-") && i.complete && i.naturalWidth > 0; })));
   check("Every favorites card shows a pressed heart", (await page.$$eval("#favorites-grid .favorite-toggle", bs => bs.every(b => b.getAttribute("aria-pressed") === "true"))));
   await page.click("#favorites-grid .favorite-toggle");
   await sleep(100);
@@ -529,6 +566,7 @@ try {
   section("Student listings across pages");
   await go("index.html");
   check("Student listings appear first in Suggested order", (await count()) === `${SAMPLE_COUNT + 2} listings` && (await cardTitles())[0] === "Single-Speed Commuter Bike");
+  check("A student listing without a photo still shows the 'No photo' placeholder", await page.$eval(`#home-listing-grid .product-card:has(a[href="details.html?id=${encodeURIComponent(stored[0].id)}"])`, c => !c.querySelector("img") && c.querySelector(".listing-image-placeholder").textContent === "No photo"));
   check("Uploaded photo shows on the homepage card", await page.$eval("#home-listing-grid .product-card img", i => i.complete && i.naturalWidth > 0));
   await clickCategory("bicycles");
   check("Student listing appears under its new category", (await count()) === "3 listings" && (await cardTitles()).includes("Single-Speed Commuter Bike"));
@@ -608,6 +646,8 @@ try {
   check("At most 4 related listings, as h3 cards under the h2", related.ids.length <= 4 && related.headings.every(h => h === "H3") && related.heading === "More in Electronics", related.heading);
   check("'See all' opens the whole category", related.seeAll === "index.html?category=electronics");
   check("Related cards have working hearts for members", (await page.$$("#related-grid .favorite-toggle")).length === related.ids.length);
+  const relatedPhotos = await page.$$eval("#related-grid .product-card", cs => cs.map(c => { const i = c.querySelector("img"); i.scrollIntoView(); return [new URL(c.querySelector(".product-link").href).searchParams.get("id"), i.getAttribute("src")]; }));
+  check("Related listings show their own photos", relatedPhotos.every(([id, src]) => src === "assets/listings/" + BASELINE.find(b => b.id === id).fileName), JSON.stringify(relatedPhotos));
   await go("details.html?id=" + encodeURIComponent(chemId));
   const chemRelated = await page.$$eval("#related-grid .product-link", as => as.map(a => new URL(a.href).searchParams.get("id")));
   check("A student listing gets related sample listings (and not itself)", chemRelated.length === 4 && !chemRelated.includes(chemId), chemRelated.join(","));
@@ -838,7 +878,7 @@ try {
   check("Login persists after refresh", url() === "favorites.html");
   const tab2 = await context.newPage();
   watch(tab2);
-  await tab2.goto(BASE + "my-listings.html", { waitUntil: "networkidle0" });
+  await gotoRetry(tab2, BASE + "my-listings.html");
   check("A new tab starts logged out (sessionStorage, by design)", tab2.url().replace(BASE, "").startsWith("login.html?notice=login-required"), tab2.url().replace(BASE, ""));
   await tab2.close();
 
@@ -913,12 +953,32 @@ try {
   }
   check("Main navigation is labelled on every page", navLabelled.every(l => l === "Main navigation"));
 
+  section("Photo credits");
+  const footerLinks = [];
+  for (const p of ["index.html", "details.html?id=1", "favorites.html", "create-listing.html", "my-listings.html", "login.html", "signup.html", "credits.html"]) {
+    await go(p);
+    footerLinks.push(await page.$eval(".site-footer a[href='credits.html']", a => a.textContent.trim()).catch(() => "missing on " + p));
+  }
+  check("Every page's footer links to Photo credits", footerLinks.every(t => t === "Photo credits"), [...new Set(footerLinks)].join(", "));
+  await go("credits.html");
+  check("The credits page is public", url() === "credits.html" && (await text("h1")) === "Photo credits");
+  const creditRows = await page.$$eval(".credits-table tbody tr", rows => rows.map(r => ({
+    id: new URL(r.querySelector("td a").href).searchParams.get("id"),
+    title: r.querySelector("td a").textContent,
+    file: r.querySelector(".credits-file").textContent,
+    license: r.cells[3].textContent
+  })));
+  check("It lists all 24 photos, each linked to its listing with the right file", creditRows.length === SAMPLE_COUNT && creditRows.every(r => { const b = BASELINE.find(x => x.id === r.id); return b && b.title === r.title && b.fileName === r.file; }));
+  const licenseFor = id => (creditRows.find(r => r.id === id) || {}).license || "";
+  check("Wikimedia photos (3, 12) credit CC BY-SA 4.0 and note the changes; Pexels photos (8, 24) credit the Pexels License", ["3", "12"].every(id => licenseFor(id).includes("CC BY-SA 4.0") && licenseFor(id).includes("resized and padded")) && ["8", "24"].every(id => licenseFor(id).includes("Pexels License")));
+  check("The other 20 photos are clearly marked as not verified", creditRows.filter(r => /not verified/i.test(r.license)).length === 20 && (await text("main")).includes("unknown permissions"));
+
   // ---------- Responsive ----------
   section("Responsive layouts (320, 390, 768, 1024, 1440 px)");
   await go("login.html");
   await logIn("test.student@wisc.edu", "Demo!Pass123");
   const memberPages = ["index.html", "index.html?category=textbooks&condition=good&max=60&sort=price-asc", "details.html?id=19", "details.html?id=" + chemId, "favorites.html", "create-listing.html", "create-listing.html?edit=" + chemId, "my-listings.html"];
-  const guestPages = ["index.html", "index.html?q=winter&free=1", "details.html?id=1", "login.html", "signup.html", "search.html"];
+  const guestPages = ["index.html", "index.html?q=winter&free=1", "details.html?id=1", "login.html", "signup.html", "search.html", "credits.html"];
   const widths = [[320, 640, 2], [390, 844, 2], [768, 1024, 3], [1024, 768, 3], [1440, 900, 4]];
   const guestContext = await browser.createBrowserContext();
   const guestPage = await guestContext.newPage();
@@ -929,12 +989,12 @@ try {
       await p.setViewport({ width: w, height: h, isMobile: w < 768, hasTouch: w < 768 });
       for (const target of pagesList) {
         if (process.env.DEBUG_NAV) console.log("    goto", who, w, target);
-        await p.goto(BASE + target, { waitUntil: "networkidle0" });
+        await gotoRetry(p, BASE + target);
         if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) overflow.push(`${who}:${target}`);
       }
     }
     check(`${w}px: no sideways scrolling on any guest or member page`, overflow.length === 0, overflow.join(", "));
-    await guestPage.goto(BASE + "index.html", { waitUntil: "networkidle0" });
+    await gotoRetry(guestPage, BASE + "index.html");
     const layout = await guestPage.evaluate(() => {
       const grid = document.querySelector("#home-listing-grid");
       const card = grid.querySelector(".product-card");
@@ -970,7 +1030,7 @@ try {
   const noOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
   for (const [w, h] of widths) {
     await page.setViewport({ width: w, height: h, isMobile: w < 768, hasTouch: w < 768 });
-    await page.goto(BASE + "details.html?id=2", { waitUntil: "networkidle0" });
+    await gotoRetry(page, BASE + "details.html?id=2");
     const d = await page.evaluate(() => {
       const r = s => document.querySelector(s).getBoundingClientRect();
       const m = r(".detail-media .listing-image"), i = r(".detail-information"), ds = r(".detail-description"), fav = r("#favorite-button");
@@ -984,7 +1044,7 @@ try {
     }
     check(`${w}px details: 44px Save button and hearts`, d.favH >= 44 && d.heart >= 44, `button ${d.favH}px, heart ${d.heart}px`);
 
-    await page.goto(BASE + "create-listing.html?edit=" + chemId, { waitUntil: "networkidle0" });
+    await gotoRetry(page, BASE + "create-listing.html?edit=" + chemId);
     check(`${w}px edit form: filled in (price shown as 42.50), no sideways scrolling`, (await fieldValue("#listing-title")) === "Organic Chemistry 8th Ed" && (await fieldValue("#listing-price")) === "42.50" && await noOverflow());
     await page.click("#preview-listing");
     await page.waitForSelector("#listing-preview:not([hidden])");
@@ -994,7 +1054,7 @@ try {
     }));
     check(`${w}px preview: fits the screen with 44px buttons`, (await noOverflow()) && preview.buttons.every(b => b >= 44) && preview.photoH <= 400, JSON.stringify(preview));
 
-    await page.goto(BASE + "my-listings.html", { waitUntil: "networkidle0" });
+    await gotoRetry(page, BASE + "my-listings.html");
     const mine = await page.evaluate(() => {
       const card = document.querySelector("#my-listings-grid .product-card");
       const buttons = [...card.querySelectorAll(".product-actions .btn")].map(b => b.getBoundingClientRect());
@@ -1005,14 +1065,14 @@ try {
   await page.setViewport({ width: 1280, height: 800 });
 
   await guestPage.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
-  await guestPage.goto(BASE + "index.html", { waitUntil: "networkidle0" });
+  await gotoRetry(guestPage, BASE + "index.html");
   const menu = await guestPage.evaluate(() => ({ toggle: document.querySelector(".nav-toggle").getClientRects().length > 0, nav: document.querySelector("#site-nav").getClientRects().length > 0 }));
   check("Mobile: menu button shown and links folded away", menu.toggle && !menu.nav);
   await guestPage.click(".nav-toggle");
   check("Mobile: Menu opens the navigation", (await guestPage.$eval("#site-nav", n => n.getClientRects().length > 0)) && (await guestPage.$eval(".nav-toggle", b => b.getAttribute("aria-expanded"))) === "true");
   await guestPage.keyboard.press("Escape");
   check("Mobile: Esc closes the menu", !(await guestPage.$eval("#site-nav", n => n.getClientRects().length > 0)));
-  await guestPage.goto(BASE + "index.html?category=other", { waitUntil: "networkidle0" });
+  await gotoRetry(guestPage, BASE + "index.html?category=other");
   const stripScrolled = await guestPage.$eval("#category-list", l => l.scrollLeft > 0 && l.scrollWidth > l.clientWidth);
   check("Mobile: the chosen category is scrolled into view in the category strip", stripScrolled);
   await guestContext.close();
@@ -1025,6 +1085,7 @@ await close();
 check("No JavaScript errors in the console", consoleErrors.length === 0, [...new Set(consoleErrors)].join(" | "));
 check("No failed or external requests", badRequests.length === 0, [...new Set(badRequests)].join(" | "));
 
+if (retriedLoads.length) console.log(`\nNote: ${retriedLoads.length} page load(s) were retried after Puppeteer reported a detached frame: ${retriedLoads.join(", ")}`);
 const failed = results.filter(r => !r.pass);
 console.log(`\n${results.length - failed.length} passed, ${failed.length} failed`);
 process.exitCode = failed.length ? 1 : 0;

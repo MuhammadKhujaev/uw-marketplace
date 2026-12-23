@@ -8,6 +8,7 @@ Requirements: Node.js 22.12+, Python 3 (for the local server), and Google Chrome
 npm install            # once
 npm test               # runs e2e.mjs
 npm run screenshots    # saves desktop + mobile screenshots to ./screenshots/
+npm run screenshots:readme   # rebuilds the four README images in docs/screenshots/
 npm run photos         # checks the sample listing photos (see v1-prototype/assets/listings/README.md)
 npm run photos:optimize -- <folder>   # resizes photos, strips metadata, saves them with their MANIFEST names
                                       # add --map=photo-sources.json for files not named by listing ID

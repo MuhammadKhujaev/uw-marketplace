@@ -8,7 +8,8 @@
     "screenshots": "node screenshots.mjs",
     "photos": "node photos.mjs",
     "photos:optimize": "node photos.mjs optimize",
-    "photos:credits": "node photos.mjs credits"
+    "photos:credits": "node photos.mjs credits",
+    "screenshots:readme": "node screenshots.mjs --readme"
   },
   "devDependencies": {
     "puppeteer-core": "^26.3.0"

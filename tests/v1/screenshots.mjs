@@ -1,17 +1,43 @@
 // Captures full-page screenshots of every V1 page and state at desktop and mobile sizes.
 //   npm run screenshots              -> tests/v1/screenshots/
 //   npm run screenshots -- <folder>  -> a folder of your choice
+//   npm run screenshots:readme       -> the four images used in the root README (docs/screenshots/)
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { start } from "./harness.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.resolve(process.argv[2] || path.join(here, "screenshots"));
+const README_MODE = process.argv.includes("--readme");
+const OUT = README_MODE
+  ? path.resolve(here, "../../docs/screenshots")
+  : path.resolve(process.argv[2] || path.join(here, "screenshots"));
 mkdirSync(OUT, { recursive: true });
 
 const { base: BASE, browser, close } = await start();
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// README images: what a first-time visitor sees, at the size of the screen (not the whole page).
+if (README_MODE) {
+  const shots = [
+    ["home-desktop", "index.html", { width: 1280, height: 800 }],
+    ["details-desktop", "details.html?id=8", { width: 1280, height: 800 }],
+    ["home-mobile", "index.html", { width: 390, height: 844, isMobile: true, hasTouch: true }],
+    ["details-mobile", "details.html?id=8", { width: 390, height: 844, isMobile: true, hasTouch: true }]
+  ];
+  const context = await browser.createBrowserContext();
+  const page = await context.newPage();
+  for (const [name, target, viewport] of shots) {
+    await page.setViewport(viewport);
+    await page.goto(BASE + target, { waitUntil: "networkidle0" });
+    await page.evaluate(async () => { await Promise.all([...document.images].map(i => { i.loading = "eager"; return i.complete ? null : new Promise(r => { i.onload = i.onerror = r; }); })); });
+    await sleep(300);
+    await page.screenshot({ path: path.join(OUT, name + ".png") });
+  }
+  await close();
+  console.log("README screenshots saved to " + OUT);
+  process.exit(0);
+}
 
 // One fictional account with two student listings (no photos) and three favorites.
 async function seedMember(page) {

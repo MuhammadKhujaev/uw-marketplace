@@ -4,7 +4,7 @@ A campus marketplace where UW–Madison students can buy and sell textbooks, ele
 
 This repository holds **V1**, a complete frontend prototype that began as a CS571 (Building User Interfaces) class project. It also reserves space for **V2**, a planned full-stack version.
 
-**Live demo:** not deployed yet. A link will be added here once the V1 demo is published. See [docs/deployment.md](docs/deployment.md).
+**Live demo:** [muhammadkhujaev.github.io/uw-marketplace/v1-prototype](https://muhammadkhujaev.github.io/uw-marketplace/v1-prototype/) (hosted on GitHub Pages; see [docs/deployment.md](docs/deployment.md)). Sign-in is simulated, so use made-up details and never a real NetID password.
 
 ## Screenshots
 

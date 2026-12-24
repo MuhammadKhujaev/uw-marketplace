@@ -2,6 +2,8 @@
 
 V1 is a static site, with no build step and no server code. Every path in it is relative, so it works from a sub-folder URL such as GitHub Pages.
 
+**Current deployment:** <https://muhammadkhujaev.github.io/uw-marketplace/v1-prototype/>, served by GitHub Pages from `main`, root folder.
+
 ## Before publishing
 
 - **Photo permissions.** Only 4 of the 24 sample listing photos have a verified license. Making the repository or the site public publishes all of them. See [`v1-prototype/assets/listings/CREDITS.md`](../v1-prototype/assets/listings/CREDITS.md), and confirm permission for or replace every photo marked "Unknown, not verified".
